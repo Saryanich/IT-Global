@@ -422,6 +422,8 @@
         }
         
         .verify-btn, .github-btn {
+            border: 1px solid transparent;
+        }
         
         .verify-btn {
             background: linear-gradient(90deg, #0066aa, #0088cc);
@@ -817,6 +819,140 @@ body>.container .company-copy p{font-size:clamp(.85rem,3.7vw,1rem)!important;lin
 body>.container .cube-container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:100%!important;padding:0!important;margin:20px 0!important;gap:10px!important}
 body>.container .cube{width:100%!important;max-width:100%!important;min-width:0!important;padding:12px!important}
 @media(max-width:380px){body>.container .cube-container{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+        /* Final stable layout: catalog cards, brand and text */
+        .header {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:center !important;
+            text-align:center !important;
+            gap:0 !important;
+        }
+        .brand-lockup {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:center !important;
+            justify-content:center !important;
+            width:100% !important;
+            max-width:100% !important;
+        }
+        .brand-logo {
+            display:block !important;
+            width:min(78vw,340px) !important;
+            height:auto !important;
+            max-height:105px !important;
+            object-fit:contain !important;
+            object-position:center !important;
+            transform:none !important;
+        }
+        .tagline {
+            max-width:100% !important;
+            text-align:center !important;
+            line-height:1.5 !important;
+            overflow-wrap:normal !important;
+        }
+        .company-overview {
+            display:grid !important;
+            grid-template-columns:minmax(0,1.35fr) minmax(240px,.8fr) !important;
+            gap:22px !important;
+            align-items:stretch !important;
+            width:100% !important;
+            min-width:0 !important;
+        }
+        .company-copy,.company-values {
+            min-width:0 !important;
+            width:auto !important;
+            overflow-wrap:break-word !important;
+        }
+        .company-copy h1 {
+            line-height:1.2 !important;
+            overflow-wrap:break-word !important;
+        }
+        .company-copy p,.value-item span {
+            line-height:1.7 !important;
+            overflow-wrap:break-word !important;
+        }
+        .cube-container {
+            display:grid !important;
+            grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+            gap:18px !important;
+            align-items:stretch !important;
+            justify-items:stretch !important;
+            width:100% !important;
+            max-width:100% !important;
+            margin:30px 0 !important;
+            padding:0 !important;
+        }
+        .cube {
+            display:flex !important;
+            flex-direction:column !important;
+            align-items:flex-start !important;
+            justify-content:flex-start !important;
+            width:100% !important;
+            min-width:0 !important;
+            min-height:260px !important;
+            height:auto !important;
+            margin:0 !important;
+            padding:20px !important;
+            text-align:left !important;
+            opacity:0 !important;
+            transform:translateY(18px) !important;
+            overflow:hidden !important;
+        }
+        .cube.visible {
+            opacity:1 !important;
+            transform:translateY(0) !important;
+        }
+        .cube-logo {
+            display:block !important;
+            flex:0 0 auto !important;
+            width:76px !important;
+            height:76px !important;
+            max-width:76px !important;
+            margin:0 0 14px !important;
+            object-fit:contain !important;
+            object-position:center !important;
+        }
+        .cube-title {
+            width:100% !important;
+            font-size:1.08rem !important;
+            line-height:1.3 !important;
+            overflow-wrap:anywhere !important;
+        }
+        .cube-desc {
+            width:100% !important;
+            font-size:.88rem !important;
+            line-height:1.45 !important;
+            overflow-wrap:anywhere !important;
+        }
+        .cube .verify-btn,.cube .github-btn {
+            margin-top:auto !important;
+            width:100% !important;
+            min-height:40px !important;
+            flex:0 0 auto !important;
+        }
+        @media(max-width:1050px) {
+            .cube-container { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+            .company-overview { grid-template-columns:minmax(0,1fr) minmax(220px,.8fr) !important; }
+        }
+        @media(max-width:760px) {
+            .company-overview { grid-template-columns:minmax(0,1fr) !important; gap:14px !important; }
+            .cube-container { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+            .cube { min-height:220px !important; padding:14px !important; }
+            .cube-logo { width:62px !important; height:62px !important; max-width:62px !important; }
+            .cube-title { font-size:clamp(.9rem,3.8vw,1.05rem) !important; }
+            .cube-desc { font-size:.8rem !important; }
+            .container { padding:clamp(12px,3vw,20px) !important; }
+            .header { margin-bottom:18px !important; padding-bottom:16px !important; }
+        }
+        @media(max-width:360px) {
+            .cube-container { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+            .cube { padding:10px !important; }
+            .cube-logo { width:52px !important; height:52px !important; max-width:52px !important; }
+            .cube-title { font-size:.86rem !important; }
+            .cube-desc { font-size:.74rem !important; }
+        }
+
 </style>
     <link rel="stylesheet" href="/Global-ID/it-global-design.css?v=1">
 </head>
@@ -1168,22 +1304,27 @@ body>.container .cube{width:100%!important;max-width:100%!important;min-width:0!
             container.innerHTML = '';
             globitProducts.forEach(product => {
                 const cube = document.createElement('div');
-                cube.className = 'cube hidden'; cube.style.setProperty('--card-index', globitProducts.indexOf(product));
+                cube.className = 'cube'; cube.style.setProperty('--card-index', globitProducts.indexOf(product));
 const hasVerify = product.verifyUrl && product.verifyUrl !== '#';
                 const hasGithub = product.githubUrl && product.githubUrl !== '#';
                 let buttonsHTML = '';
 if (hasVerify) buttonsHTML += `<button class="verify-btn" data-url="${product.verifyUrl}"><i class="fas fa-check-circle"></i> Верификатор</button>`;
                 if (hasGithub) buttonsHTML += `<button class="github-btn" data-url="${product.githubUrl}"><i class="fab fa-github"></i> GitHub</button>`;
                 cube.innerHTML = `<img src="${product.logoUrl}" class="cube-logo"><div class="cube-title">${product.name}</div><div class="cube-desc">${product.title}</div>${buttonsHTML}`;
-                cube.addEventListener('click', (e) => { if (!e.target.closest('.verify-btn') && !e.target.closest('.github-btn')) showPopup(product); });
-    window.open(catalogBtn.dataset.url, '_blank'); });
+                cube.addEventListener('click', (e) => {
+                    if (!e.target.closest('.verify-btn') && !e.target.closest('.github-btn')) showPopup(product);
+                });
                 const verifyBtn = cube.querySelector('.verify-btn');
                 if (verifyBtn) verifyBtn.addEventListener('click', (e) => { e.stopPropagation(); window.open(verifyBtn.dataset.url, '_blank'); });
                 const githubBtn = cube.querySelector('.github-btn');
                 if (githubBtn) githubBtn.addEventListener('click', (e) => { e.stopPropagation(); window.open(githubBtn.dataset.url, '_blank'); });
                 container.appendChild(cube);
             });
-            setTimeout(() => document.querySelectorAll('.cube').forEach((c, i) => setTimeout(() => { c.classList.remove('hidden'); c.classList.add('visible'); }, i * 150), 300));
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.cube').forEach((cube, index) => {
+                    setTimeout(() => cube.classList.add('visible'), index * 80);
+                });
+            });
         }
         
         function showPopup(product) {
